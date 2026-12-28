@@ -2,6 +2,8 @@
 
 Yitzchak Shmalo
 
+DOI: [10.5281/zenodo.25725526](https://doi.org/10.5281/zenodo.25725526)
+
 The paper is [paper/main.pdf](paper/main.pdf), with its source beside it.
 
 ## Result
