@@ -1,0 +1,388 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,tikz,booktabs,longtable,array}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\eqd}{\stackrel{d}{=}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+
+\title{Joint last-swap times in the type B oriented swap process}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the oriented swap process of type B the letters of a signed permutation are sorted into the longest element by independent Poisson clocks, one on each adjacent pair and one, of rate $\mu>0$, on the sign of the first letter. Jimmy He conjectured that the last times at which the $n$ clocks act have jointly the law of $n$ point-to-point passage times in half-space exponential last passage percolation, the endpoints running along an antidiagonal. He showed that the single times have the right laws. We prove the joint statement. The proof finds linear identities between the probabilities of signed words which are preserved by the dynamics and by conditioning on a clock being finished, and under which a projection to particle positions is an exclusion process with capacity constraints.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+The oriented swap process was introduced by Angel, Holroyd and Romik \cite{AHR}. One starts from the identity permutation of $n$ letters, and each adjacent pair which is in increasing order is exchanged at rate one, until the word is reversed. Bisi, Cunden, Gibbons and Romik \cite{BCGR} conjectured that the vector of the times at which the $n-1$ positions are used for the last time has the law of a vector of passage times in exponential last passage percolation, and Zhang \cite{Zhang} proved this using the shift invariance of the coloured exclusion process, a symmetry going back to Borodin, Gorin and Wheeler \cite{BGW} and Galashin \cite{Galashin}.
+
+He \cite{He} proved shift invariance for half-space models and formulated the analogue of the conjecture in type B. In this process a signed permutation is sorted, and there is one more clock, attached to the sign of the first letter. Its passage percolation counterpart has weights which are symmetric about the diagonal. By \cite{He} each last-swap time has the law of the corresponding passage time; the joint law was left open \cite[Conjecture 5.4 and Remark 5.5]{He}. We prove it. Figure~\ref{fig:check} compares the two sides of the theorem for small $n$.
+
+\subsection{The statement}
+\leavevmode\phantomsection\label{n:nmu}Fix $n\ge1$ and $\mu>0$. \leavevmode\phantomsection\label{n:w}A \emph{signed word} is $w=(w_1,\dots,w_n)$ with $\{|w_1|,\dots,|w_n|\}=\{1,\dots,n\}$. Start from $w=(1,2,\dots,n)$. For $1\le i<n$ exchange $w_i$ and $w_{i+1}$ at rate one if $w_i<w_{i+1}$, and replace $w_1$ by $-w_1$ at rate $\mu$ if $w_1>0$; all clocks are independent. \leavevmode\phantomsection\label{n:bond}We call these moves \emph{bond} $i$ and bond $0$. \leavevmode\phantomsection\label{n:T}The process stops at $(-1,-2,\dots,-n)$. Let $T_i$ be the last time at which bond $i$ changes the word.
+
+\leavevmode\phantomsection\label{n:G}Let $(\omega_{a,b})_{a,b\ge0}$ be exponential variables with $\omega_{a,b}=\omega_{b,a}$, independent for $a\ge b$, of rate $\mu$ if $a=b$ and of rate one if $a>b$. Let $G(a,b)$ be the largest sum of the weights along an up-right path from $(0,0)$ to $(a,b)$, both ends included, and put\leavevmode\phantomsection\label{n:Li}%
+\begin{equation}\label{eq:Li}
+  L_i=G(n-1+i,\,n-1-i),\qquad 0\le i<n.
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+\leavevmode\phantomsection\label{n:law}Here $\eqd$ is equality in law and $\mathbb P$ is probability.
+For every $n\ge1$ and $\mu>0$,
+\[
+  (T_0,T_1,\dots,T_{n-1})\eqd(L_0,L_1,\dots,L_{n-1}).
+\]
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.82\textwidth,height=0.45\textwidth,xlabel={$s$},ylabel={probability},
+  xmin=0,xmax=14,ymin=0,ymax=1,legend pos=south east,legend cell align=left]
+\addplot[black,solid,thick] coordinates {(0,0.0000) (0.5,0.0030) (1,0.0287) (1.5,0.0899) (2,0.1804) (2.5,0.2865) (3,0.3957) (3.5,0.4994) (4,0.5925) (4.5,0.6730) (5,0.7407) (5.5,0.7964) (6,0.8414) (6.5,0.8774) (7,0.9059) (7.5,0.9281) (8,0.9454) (8.5,0.9587) (9,0.9689) (9.5,0.9766) (10,0.9825) (10.5,0.9869) (11,0.9903) (11.5,0.9928) (12,0.9947) (12.5,0.9961) (13,0.9971) (13.5,0.9979) (14,0.9984)};
+\addlegendentry{$n=2$}
+\addplot[black,only marks,mark=o,mark size=2pt,forget plot] coordinates {(0,0.0000) (0.5,0.0030) (1,0.0290) (1.5,0.0918) (2,0.1818) (2.5,0.2877) (3,0.3970) (3.5,0.5004) (4,0.5940) (4.5,0.6749) (5,0.7417) (5.5,0.7975) (6,0.8431) (6.5,0.8787) (7,0.9074) (7.5,0.9295) (8,0.9467) (8.5,0.9597) (9,0.9700) (9.5,0.9775) (10,0.9831) (10.5,0.9872) (11,0.9905) (11.5,0.9929) (12,0.9947) (12.5,0.9961) (13,0.9970) (13.5,0.9978) (14,0.9983)};
+\addplot[black,dashed,thick] coordinates {(0,0.0000) (0.5,0.0000) (1,0.0001) (1.5,0.0011) (2,0.0063) (2.5,0.0203) (3,0.0476) (3.5,0.0901) (4,0.1470) (4.5,0.2153) (5,0.2911) (5.5,0.3703) (6,0.4492) (6.5,0.5250) (7,0.5955) (7.5,0.6596) (8,0.7165) (8.5,0.7661) (9,0.8087) (9.5,0.8449) (10,0.8751) (10.5,0.9001) (11,0.9206) (11.5,0.9372) (12,0.9507) (12.5,0.9614) (13,0.9699) (13.5,0.9767) (14,0.9820)};
+\addlegendentry{$n=3$}
+\addplot[black,only marks,mark=square,mark size=2pt,forget plot] coordinates {(0,0.0000) (0.5,0.0000) (1,0.0001) (1.5,0.0012) (2,0.0066) (2.5,0.0206) (3,0.0483) (3.5,0.0902) (4,0.1476) (4.5,0.2156) (5,0.2917) (5.5,0.3715) (6,0.4501) (6.5,0.5255) (7,0.5964) (7.5,0.6605) (8,0.7166) (8.5,0.7662) (9,0.8088) (9.5,0.8446) (10,0.8754) (10.5,0.9003) (11,0.9212) (11.5,0.9377) (12,0.9511) (12.5,0.9615) (13,0.9701) (13.5,0.9769) (14,0.9820)};
+\addplot[black,densely dotted,thick] coordinates {(0,0.0000) (0.5,0.0000) (1,0.0000) (1.5,0.0000) (2,0.0000) (2.5,0.0002) (3,0.0010) (3.5,0.0034) (4,0.0092) (4.5,0.0203) (5,0.0387) (5.5,0.0658) (6,0.1020) (6.5,0.1471) (7,0.2000) (7.5,0.2589) (8,0.3219) (8.5,0.3870) (9,0.4522) (9.5,0.5159) (10,0.5766) (10.5,0.6334) (11,0.6855) (11.5,0.7325) (12,0.7744) (12.5,0.8112) (13,0.8431) (13.5,0.8706) (14,0.8939)};
+\addlegendentry{$n=4$}
+\addplot[black,only marks,mark=triangle,mark size=2pt,forget plot] coordinates {(0,0.0000) (0.5,0.0000) (1,0.0000) (1.5,0.0000) (2,0.0000) (2.5,0.0002) (3,0.0009) (3.5,0.0032) (4,0.0091) (4.5,0.0202) (5,0.0381) (5.5,0.0654) (6,0.1021) (6.5,0.1471) (7,0.1991) (7.5,0.2581) (8,0.3211) (8.5,0.3873) (9,0.4523) (9.5,0.5158) (10,0.5765) (10.5,0.6326) (11,0.6849) (11.5,0.7323) (12,0.7743) (12.5,0.8115) (13,0.8433) (13.5,0.8707) (14,0.8940)};
+\end{axis}
+\end{tikzpicture}
+\caption{The probability $\mathbb P(T_i\le s\,(1+i/2),\ 0\le i<n)$ at $\mu=7/10$. The lines are exact values for the
+swap process; the marks are frequencies of the corresponding event for the passage times $L_i$, over $200\,000$
+samples of the weights. The largest difference is $0.0019$.}\label{fig:check}
+\end{figure}
+
+In words: the $n$ times at which the clocks fall silent for good can be read off from one random environment of exponential weights, all at once and not only one at a time. Since the laws agree jointly, so do the laws of all functions of them. For instance the time $\max_iT_i$ at which the process stops has the law of the passage time from $(0,0)$ to the line $a+b=2n-2$.
+
+\subsection{Method}
+Record, for each negative letter $-a$ standing at position $k$, a particle at the site $\min(2k-1,2a)$ of the segment $\{1,\dots,2n-1\}$. The time $T_i$ is the first time at which the number of particles to the right of site $2i$ reaches $n-i$, and the passage times \eqref{eq:Li} are the same first times for a totally asymmetric exclusion process on the segment, with injection at the left end and a capacity constraint at every site (Section~\ref{sec:particles}). The projection of the swap process is not this exclusion process: one ring can move a particle two sites. The idea is that such a long move has the same effect on the law as two short moves made one after the other, provided that two particular sets of words carry the same probability. We show that the two nevertheless satisfy the same forward equation when started from the identity. For this we introduce, for each word $w$ and each position $k$ with a smaller letter on its left and a larger one on its right, a signed combination of probabilities of words above $w$ in the Bruhat order, built from products of operators $1+B_\tau$ indexed by reflections $\tau$. Their vanishing is preserved by the dynamics, by the Yang--Baxter identities for Bruhat operators \cite{BFP} (Section~\ref{sec:balance}). It yields exactly the two equalities of probabilities which turn the two-site moves into one-site moves (Section~\ref{sec:forward}). Finally, conditioning on a bond being finished cuts the word into two independent words for which the identities still hold, and this gives the joint law (Section~\ref{sec:blocks}). Section~\ref{sec:open} lists open problems.
+
+\section{Particles}\label{sec:particles}
+\leavevmode\phantomsection\label{n:ord}We also need \emph{ordinary words}: arrangements of the letters $-n,\dots,-1$ on the positions $1,\dots,n$, evolving by the bonds $1,\dots,n-1$ only. \leavevmode\phantomsection\label{n:eta}For a word $w$ of either kind let $\eta(w)\in\{0,1\}^{2n-1}$ have a particle at site $\min(2k-1,2a)$ for every $k$ with $w_k=-a<0$. The sites are distinct, since the odd ones record positions and the even ones record letters; Figure~\ref{fig:map} shows an example. \leavevmode\phantomsection\label{n:h}Let $h_l$ be the number of particles strictly to the right of site $l$, for $0\le l\le 2n-1$. From the definition,
+\begin{equation}\label{eq:heights}
+  h_{2i}=\#\{k>i: w_k\le -i-1\},\qquad h_{2i+1}=\#\{k>i+1:w_k\le -i-1\}.
+\end{equation}
+In particular $h_l\le c_l:=n-\lceil l/2\rceil$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1cm]
+  \node[anchor=east] at (0.2,1.6) {word $w$};
+  \foreach \k/\v in {1/2,2/-1,3/-4,4/3} {
+    \node[draw,minimum width=8mm,minimum height=7mm] at (2*\k-1,1.6) {$\v$};
+    \node at (2*\k-1,2.25) {\small $k=\k$};
+  }
+  \node[anchor=east] at (0.2,0) {sites};
+  \draw (1,0) -- (7,0);
+  \foreach \s in {1,...,7} { \draw[fill=white] (\s,0) circle (3.2pt); \node at (\s,-0.45) {\small $\s$}; }
+  \fill (2,0) circle (3.2pt);
+  \fill (5,0) circle (3.2pt);
+  \draw[-{Stealth}] (3,1.2) -- (2.1,0.2);
+  \draw[-{Stealth}] (5,1.2) -- (5,0.2);
+\end{tikzpicture}
+\caption{The configuration $\eta(w)$ for $w=(2,-1,-4,3)$, $n=4$. The letter $-1$ at position $2$ gives a particle
+at $\min(3,2)=2$, and the letter $-4$ at position $3$ one at $\min(5,8)=5$.}\label{fig:map}
+\end{figure}
+
+\begin{lemma}\label{lem:completion}
+For $0\le i<n$ and $t\ge0$ one has $T_i\le t$ if and only if $h_{2i}(t)=n-i$. Once true this remains true.
+\end{lemma}
+\begin{proof}
+The set of letters at the positions $k>i$ can be changed by bond $i$ only. The process reaches $(-1,\dots,-n)$ in finite time almost surely. Hence bond $i$ acts no more after time $t$ exactly when the positions $k>i$ already hold the letters $-(i+1),\dots,-n$ at time $t$, which by \eqref{eq:heights} is $h_{2i}(t)=n-i$. If they do, then $w_i>w_{i+1}$ for $i\ge1$, and $w_1<0$ for $i=0$, so bond $i$ is indeed idle and the property persists.
+\end{proof}
+
+\leavevmode\phantomsection\label{n:cap}The \emph{capped exclusion process} of size $n$ is the following Markov process on configurations in $\{0,1\}^{2n-1}$ with $h_l\le c_l$: a particle enters site $1$ at rate $\mu$ if that site is empty, and a particle at $l$ jumps to an empty site $l+1$ at rate one, except that a jump which would violate $h_l\le c_l$ is suppressed. In the version for ordinary words there is no injection and $h_0=n$.
+
+\begin{lemma}\label{lem:lpp}
+\leavevmode\phantomsection\label{n:taui}Start the capped exclusion process from the empty configuration and let $\tau_i$ be the first time at which $h_{2i}=n-i$. Then $(\tau_0,\dots,\tau_{n-1})\eqd(L_0,\dots,L_{n-1})$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{n:H}Consider the exclusion process on $\{1,2,\dots\}$ with injection at rate $\mu$, without caps, started empty, and let $H_l$ be the number of particles to the right of $l$. A ring at the bond $(l,l+1)$ replaces $H_l$ by $\min(H_{l-1},1+H_{l+1})$, and an injection attempt replaces $H_0$ by $1+H_1$. Since $c_{l-1}\ge c_l$ and $c_{l+1}+1\ge c_l$,
+\[
+ \min\bigl(c_l,\min(c_{l-1},H_{l-1}),1+\min(c_{l+1},H_{l+1})\bigr)=\min\bigl(c_l,H_{l-1},1+H_{l+1}\bigr),
+\]
+so $h_l=\min(H_l,c_l^+)$, with $c_l^+=\max(c_l,0)$, is the capped process driven by the same clocks. Therefore $\tau_i$ is the first time at which $H_{2i}\ge n-i$, that is, at which the $(n-i)$th particle reaches site $2i+1$.
+
+Let $E(q,k)$ be the time at which the $q$th particle reaches site $k$. Particle $q$ can enter $k\ge2$ once it is at $k-1$ and particle $q-1$ has reached $k+1$, and it can enter site $1$ once particle $q-1$ has reached $2$. Each move, once possible, stays possible until it is made, so the waiting times are independent exponential variables, of rate $\mu$ for $k=1$ and one otherwise. Hence $E(q,k)$ obeys the recursion of $G(q+k-2,q-1)$: the step $k=1$ is the diagonal, where by symmetry there is only one predecessor. Thus $E(q,k)\eqd G(q+k-2,q-1)$ jointly in $(q,k)$, and $q=n-i$, $k=2i+1$ give \eqref{eq:Li}.
+\end{proof}
+
+By Lemmas \ref{lem:completion} and \ref{lem:lpp}, Theorem \ref{thm:main} says that the events $\{h_{2i}(t_i)=n-i \text{ for all } i\}$ have the same probability for $\eta$ of the swap process and for the capped exclusion process.
+
+\section{Reflections and balanced measures}\label{sec:balance}
+\subsection{Signed words and reflections}
+A signed word is read on the line $-n,\dots,-1,1,\dots,n$ by $w_{-p}=-w_p$. \leavevmode\phantomsection\label{n:refl}A \emph{reflection} $\tau$ exchanges the letters at two positions $p<q$ of this line, together with those at $-q$ and $-p$. We write it $(p,q)$; the choice $p=-k$, $q=k$ changes the sign of $w_k$ and is written $t_k$. For ordinary words only $0<p<q$ occur. \leavevmode\phantomsection\label{n:s}Let $s_i=(i,i+1)$ for $i\ge1$ and $s_0=t_1$. \leavevmode\phantomsection\label{n:ell}The Coxeter length is \cite[Chapter 8]{BB}
+\begin{equation}\label{eq:length}
+ \ell(w)=\#\{1\le a<b\le n: w_a>w_b\}+\sum_{a:\,w_a<0}|w_a|,
+\end{equation}
+without the sum for ordinary words. For signed words $\ell(w)=(I+N)/2$, where $I$ is the number of inversions of the word on the whole line and $N$ the number of $a\ge1$ with $w_a<0$. One has $\ell(w\tau)>\ell(w)$ exactly when $w_p<w_q$, and bond $i$ can act on $w$ exactly when $\ell(ws_i)=\ell(w)+1$.
+
+\leavevmode\phantomsection\label{n:test}A \emph{test} is a formal combination of words; $[w]$ is the single word, and $\pair m{[w]}=m(w)$ for a finite measure $m$. Operators act on tests from the right, in the order written. \leavevmode\phantomsection\label{n:B}Put $[w]B_\tau=[w\tau]$ if $\ell(w\tau)=\ell(w)+1$ and $0$ otherwise, and $F_\tau=1+B_\tau$. \leavevmode\phantomsection\label{n:d}Put $[w]d_i=[ws_i]$ if $\ell(ws_i)<\ell(w)$ and $0$ otherwise, and write $F_i=F_{s_i}$, $D_i=d_iF_i$. Then $[w]D_i$ is the sum of the words which a ring at bond $i$ sends to $w$, \leavevmode\phantomsection\label{n:gen}so the generator on tests is
+\[
+ \mathcal G=\mu(D_0-1)+\sum_{i=1}^{n-1}(D_i-1)
+\]
+(without the first term for ordinary words), and $\frac{d}{dt}\pair{m_t}{J}=\pair{m_t}{J\mathcal G}$ for the law $m_t$. Checking both cases of a word gives
+\begin{equation}\label{eq:FdF}
+ F_i\,d_i\,F_i=F_i+d_i .
+\end{equation}
+
+\subsection{Pivots}
+A position $k\in\{1,\dots,n\}$ \leavevmode\phantomsection\label{n:piv}is a \emph{pivot} of $w$ if some position left of $k$ on the line (some $1\le p<k$ for ordinary words) holds a letter smaller than $w_k$, and some position right of $k$ holds a larger one. Define\leavevmode\phantomsection\label{n:RL}%
+\[
+ R_k=\prod_{q=n,n-1,\dots,k+1}F_{(k,q)},\qquad
+ L_k=\Bigl(\prod_{j=n,n-1,\dots,1,\ j\ne k}F_{(-j,k)}\Bigr)F_{t_k}\Bigl(\prod_{j=1}^{k-1}F_{(j,k)}\Bigr),
+\]
+the factors acting in the order listed. For ordinary words $L_k$ is the last product only. \leavevmode\phantomsection\label{n:lam}Let $\lambda=\mu^{-1}-1$ and
+\[
+ A_k=(1+\lambda B_{t_k})\,L_k\quad\text{(signed words)},\qquad A_k=L_k\quad\text{(ordinary words)}.
+\]
+The correction $B_{t_k}$ vanishes when $w_k<0$.
+
+\begin{definition}
+\leavevmode\phantomsection\label{n:J}A finite measure $m$ on words is \emph{balanced} if $\pair{m}{J_{w,k}}=0$ for every word $w$ and every pivot $k$ of $w$, where $J_{w,k}=[w](A_k-R_k)$.
+\end{definition}
+
+\begin{lemma}\label{lem:start}
+The point mass at $(1,\dots,n)$ is balanced, and so is the point mass at $(-n,\dots,-1)$ among ordinary words.
+\end{lemma}
+\begin{proof}
+The terms $[w]$ of $[w]A_k$ and $[w]R_k$ cancel, and every other word in $J_{w,k}$ is longer than $w$. The two starting words have length zero, so their coefficient in $J_{w,k}$ vanishes.
+\end{proof}
+
+\subsection{Propagation}
+\begin{lemma}\label{lem:commute}
+For a reflection $\tau\ne s_i$ one has $B_\tau d_i=d_iB_{s_i\tau s_i}$.
+\end{lemma}
+\begin{proof}
+Let $v=w\tau$ with $\ell(v)=\ell(w)+1$. If $v$ has the descent $s_i$ and $w$ does not, the lifting property \cite[Proposition 2.2.7]{BB} gives $w\le vs_i$, hence $w=vs_i$ and $\tau=s_i$. So if $[w]B_\tau d_i\ne0$ then $w$ and $v$ both have the descent, $vs_i$ covers $ws_i$, and $[w]d_iB_{s_i\tau s_i}=[vs_i]$. Conversely a nonzero $[w]d_iB_{s_i\tau s_i}$ starts from $u=ws_i$, which lacks the descent; by the same property applied to $u$ and $u\,s_i\tau s_i$, the latter lacks it too, and multiplying both by $s_i$ on the right gives $[w]B_\tau d_i\ne0$.
+\end{proof}
+
+We say that bond $i$ \emph{touches} $k$ if $i\ge1$ and $k\in\{i,i+1\}$, or $i=0$ and $k=1$.
+
+\begin{lemma}\label{lem:remote}
+If bond $i$ does not touch $k$ then $A_kD_i=D_iA_k$ and $R_kD_i=D_iR_k$.
+\end{lemma}
+\begin{proof}
+No factor of $L_k$ or $R_k$ is $F_i$. By Lemma \ref{lem:commute}, $L_kd_i=d_iL_k'$, where $L_k'$ has each reflection conjugated by $s_i$, and likewise for $R_k$. It remains to see $L_k'F_i=F_iL_k$. Factors whose root is orthogonal to that of $s_i$, and which do not lie with it in a subsystem of type $B_2$, commute with $F_i$. The others occur in consecutive blocks. For $i\ge1$ a block is a pair such as $F_{(i,k)}F_{(i+1,k)}$, which conjugation reverses; together with $s_i$ its three roots form a system of type $A_2$. For $i=0$ and $k>1$ the block is $F_{(-1,k)}F_{t_k}F_{(1,k)}$, which conjugation by $t_1$ reverses, and with $s_0$ its four roots form a system of type $B_2$. In both cases the product of the factors $1+B_\tau$ taken in the order of the roots equals the product in the reverse order: these are the Yang--Baxter identities for Bruhat operators \cite{BFP}. Finally $\ell(wt_k)=\ell(w)+1+2\,\#\{a<k:|w_a|<w_k\}$ when $w_k>0$, by \eqref{eq:length}, so whether $B_{t_k}$ acts is unaffected by a move at a bond which does not touch $k$. Hence $B_{t_k}$ commutes with $D_i$.
+\end{proof}
+
+\begin{lemma}\label{lem:adjacent}
+Let $i\ge1$, $k\in\{i,i+1\}$, and let $k'$ be the other element of $\{i,i+1\}$. Then
+\[
+ A_kD_i=d_iA_{k'}+\one_{\{k=i+1\}}A_k,\qquad R_kD_i=d_iR_{k'}+\one_{\{k=i\}}R_k ,
+\]
+\leavevmode\phantomsection\label{n:one}where $\one$ is the indicator of the condition in its subscript.
+\leavevmode\phantomsection\label{n:LR}For signed words and $k=1$, with $L=L_1$ and $R=R_1$,
+\begin{equation}\label{eq:wall}
+ LD_0=L+d_0R,\qquad RD_0=d_0L .
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $k=i+1$, the last factor of $A_{i+1}$ is $F_i$. Write $A_{i+1}=CF_i$. By \eqref{eq:FdF}, $A_{i+1}D_i=C(F_i+d_i)=A_{i+1}+Cd_i$, and by Lemma \ref{lem:commute} $Cd_i=d_iC'$, where conjugation by $s_i$ turns $C$, factor by factor and in the same order, into $A_i$. If $k=i$, then $A_i$ does not contain $F_i$, and $A_iD_i=d_iA_i'F_i$, where $A_i'F_i=A_{i+1}$. The statements for $R$ are the same, the factor $F_i$ now being last in $R_i$. For \eqref{eq:wall}, the last factor of $L_1$ is $F_0=F_{t_1}$, and conjugation by $t_1$ turns the other factors $F_{(-j,1)}$ into $F_{(1,j)}$, in the same order. So the same two computations apply.
+\end{proof}
+
+\begin{proposition}\label{prop:balance}
+If $m_0$ is balanced then $m_t$ is balanced for all $t\ge0$.
+\end{proposition}
+\begin{proof}
+It is enough that the span $V$ of the tests $J_{w,k}$ is invariant under $\mathcal G$. Let $J=J_{w,k}$.
+
+If bond $i$ does not touch $k$, Lemma \ref{lem:remote} gives $JD_i=([w]D_i)(A_k-R_k)$, which is $0$ if $w$ has no descent at $i$ and $J_{w,k}+J_{ws_i,k}$ if it has. The position $k$ is still a pivot of $ws_i$, since the move permutes the letters on one side of $k$, or changes $w_1$ into $-w_1$, both of which stand left of $k$ on the line.
+
+Let $k>1$, or let $w$ be an ordinary word. The bonds touching $k$ are $k-1$ and $k$, and Lemma \ref{lem:adjacent} gives
+\[
+ J(D_{k-1}+D_k)=J+[w]d_{k-1}(A_{k-1}-R_{k-1})+[w]d_k(A_{k+1}-R_{k+1}).
+\]
+If $w_{k-1}>w_k$, then $k-1$ is a pivot of $ws_{k-1}$: the smaller letter left of $k$ was not at $k-1$, and the larger letter $w_{k-1}$ now stands on the right. Similarly $k+1$ is a pivot of $ws_k$ when $w_k>w_{k+1}$. So the right side lies in $V$.
+
+Let $w$ be signed and $k=1$. The bonds touching $1$ are $0$ and $1$. We claim that
+\begin{equation}\label{eq:k1}
+ J(\mu D_0+D_1)=\one_{\{w_1>w_2\}}J_{ws_1,2}+
+ \begin{cases}\mu J_{w,1}, & w_1>0,\\ J_{w,1}-\mu J_{ws_0,1}, & w_1<0.\end{cases}
+\end{equation}
+By Lemma \ref{lem:adjacent}, $JD_1=[w]d_1(A_2-R_2)-[w]R$, and by \eqref{eq:wall}
+\[
+ JD_0=[w]A_1+[w](1+\lambda B_{t_1})d_0R-[w]d_0L .
+\]
+If $w_1>0$ then $[w]d_0=0$ and $[w]B_{t_1}d_0=[w]$, so $JD_0=[w]A_1+\lambda[w]R$, and $\mu\lambda=1-\mu$ gives \eqref{eq:k1}. If $w_1<0$, put $w'=ws_0$. Then $[w]B_{t_1}=0$, $[w]A_1=[w]L$, and $JD_0=[w]L+[w'](R-L)$. Since $[w']A_1=[w']L+\lambda[w]L$, the right side of \eqref{eq:k1} without its first term is $\mu[w]L-[w]R-\mu[w'](L-R)$, which is $\mu JD_0-[w]R$. The position $1$ is a pivot of $w'$: its mirror gives a smaller letter on the left, and since $w$ has a letter smaller than $w_1<0$ on the mirrored side, some $w_b$ with $b\ge2$ exceeds $|w_1|$.
+\end{proof}
+
+\section{The forward equation for the particles}\label{sec:forward}
+\leavevmode\phantomsection\label{n:c}In this section the pivot holds the negative letter $c=-i$, so $A_k=L_k$ and the factor $F_{t_k}$ does nothing, since letters at the pivot only decrease along $L_k$. Expanding the products, $[w]L_k$ is a sum over chains: exchange the pivot with a position of the line to its left, in the order of the factors, each exchange raising the length by one. A positive position $p<k$, or a mirrored one, can be used only if it holds a letter $u$ smaller than the current pivot letter $v$, with no letter strictly between $u$ and $v$ at a position of the line between it and $k$. For $p<0$ and $u<v<0$ the two exchanges making up the reflection involve disjoint intervals of letters, one negative and one positive, and by \eqref{eq:length} the length rises by $1+2N$, where $N$ counts the letters strictly between $u$ and $v$ in between; so the same rule holds. The chains of $R_k$ exchange the pivot with larger letters to its right, from the far end inwards.
+
+\begin{lemma}\label{lem:bijection}
+Fix $k$ and $c<0$. The map sending a word $w$ with $w_k=c$ and a nonempty chain of $L_k$ to the resulting word $x$ is a bijection onto the words $x$ with $x_k<c$ in which $c$ stands left of $k$ on the line. For $R_k$ it is a bijection onto the words with $x_k>c$ in which $c$ stands right of $k$.
+\end{lemma}
+\begin{proof}
+Take $L_k$, and let the chain use the positions $p_1,\dots,p_m$ in this order, giving the pivot the letters $c=u_0>u_1>\dots>u_m$. These positions increase towards $k$. After the $r$th exchange no position between $p_r$ and $k$ holds a letter in $(u_r,c]$: this is clear for $r=1$ by the rule above, and the induction step follows from the same rule. Hence in $x$ the first position to the left of $k$ whose letter lies in $(x_k,c]$ is $p_m$. So the chain is recovered by the following scan, which also inverts the map: carry the letter $x_k$ leftwards, and exchange it with the letter at a position whenever that letter lies between the carried one (excluded) and $c$ (included); stop on picking up $c$. Positions whose letters are positive are never used, so neither are the mirrors of positions already used. If $x_k<c$ and $c$ stands left of $k$ the scan terminates, and the exchanges it makes, read in reverse, are covers: the letters it passed over avoid the intervals concerned, and the positions of its earlier exchanges hold letters smaller than the one carried. The proof for $R_k$ is the mirror image, with the inequalities reversed; only positive positions occur there.
+\end{proof}
+
+\begin{proposition}\label{prop:forward}
+Let the law $m_t$ of the words be balanced for all $t$. Then the law of $\eta(w(t))$ satisfies the forward equation of the capped exclusion process.
+\end{proposition}
+\begin{proof}
+We list the moves which a ring can make on three neighbouring sites, reduce the claim to two equalities of probabilities,
+and prove each of them by summing the identities $\pair m{J_{w,k}}=0$ over a suitable set of words.
+
+\leavevmode\phantomsection\label{n:abc}A ring at bond $0$ acts exactly when site $1$ is empty, and then it fills this site and changes nothing else. Fix $1\le i<n$, let $u=w_i$, $v=w_{i+1}$, $c=-i$, and let $(\alpha,\beta,\gamma)$ be the occupation of the sites $2i-1,2i,2i+1$. Then $\alpha=1$ if and only if $u\le c$, $\beta=1$ if and only if $c$ stands at a positive position right of $i$, and $\gamma=1$ if and only if $v<c$. A negative letter $-a$ at position $i$ or $i+1$ is recorded at the site $2a$ if $a<i$, and at one of these three sites otherwise. Hence a ring at bond $i$ changes only the three sites, and by inspection it does so only in the four cases
+\[
+\begin{array}{ll}
+100,\ u=c:\ \ 100\to010, & 100,\ u<c:\ \ 100\to001,\\
+110,\ v=c:\ \ 110\to101, & 110,\ v>c:\ \ 110\to011 .
+\end{array}
+\]
+Let $M=h_{2i+1}\le n-i-1$. The capped process has on these sites the four moves $100\to010$, $010\to001$, $110\to101$ and $101\to011$, and only the last can be suppressed; it is allowed if and only if $M<n-i-1$. Writing $100\to001$ as $100\to010\to001$ and $110\to011$ as $110\to101\to011$, we see that the two generators agree on the law $m=m_t$ if, for every fixed configuration outside the three sites,
+\begin{align}
+ m(010)&=m(100,\ u<c), \label{eq:first}\\
+ m(101)&=m(110,\ v>c)\quad\text{if }M<n-i-1, \label{eq:second}
+\end{align}
+and $m(110,\,v>c)=0$ if $M=n-i-1$. The last statement holds because in that case the particles counted by $M$ stand for letters of absolute value larger than $i$ which fill the positions $i+2,\dots,n$, and $u<c$ is one more such letter; so $c$, which stands right of $i$, is at $i+1$, and $v=c$.
+
+We first note that for $k\in\{i,i+1\}$ a chain of $L_k$ or $R_k$ starting from a word with $w_k=c$ does not change $h_l$ for $l\notin\{2i-1,2i\}$, and therefore does not change the configuration outside the three sites. By \eqref{eq:heights} each such $h_l$ counts the positions $k'$ beyond a certain point which hold a letter at most $-j-1$, with $j\le i-1$ if $l\le 2i-2$ and $j\ge i$ if $l\ge 2i+1$. The chains of $L_k$ move letters which are at most $c$, between position $k$ and positions left of it; a mirrored position $-q$ involved in such an exchange has a positive letter at $q$ both before and after. So for $l\le 2i-2$ no position changes its status, and for $l\ge2i+1$ the positions counted lie beyond $k$, where nothing but positive letters is replaced by positive letters. The chains of $R_k$ permute letters which are at least $c$ among the positions from $k$ on. For $l\le 2i-2$ all these positions are counted or not together, and for $l\ge 2i+1$ no letter at least $c$ is counted.
+
+\leavevmode\phantomsection\label{n:W}To prove \eqref{eq:first} let $W$ be the set of words with $w_i=c$, $w_{i+1}>c$ and the given outside configuration. For $w\in W$ the position $i$ is a pivot: $w_{i+1}$ is larger than $c$, and the $n-i$ letters smaller than $c$ cannot all be at the $n-i-1$ positions right of $i+1$, so one of them stands left of $i$ on the line. Summing $\pair{m}{J_{w,i}}=0$ over $W$ and cancelling the empty chains shows that the words reached from $W$ by nonempty chains of $L_i$ and those reached by nonempty chains of $R_i$ have the same mass. We claim that the first are the words counted in $m(100,\,u<c)$, that is, the words $x$ with $x_i<c$, with $c$ left of $i$, with $x_{i+1}>c$ and with the given outside configuration. A chain of $L_i$ changes position $i+1$ only if it uses the mirrored position $-(i+1)$, and then $w_{i+1}$ and $x_{i+1}$ are both positive. So $w_{i+1}>c$ if and only if $x_{i+1}>c$, and the claim follows from Lemma \ref{lem:bijection}. The second are the words counted in $m(010)$, those with $x_i>c$, with $c$ right of $i$, with $x_{i+1}\ge c$ and the same outside configuration. Indeed, the last factor of $R_i$ exchanges the positions $i$ and $i+1$; if a chain uses it, $x_{i+1}$ is the letter carried by the pivot just before, which is at least $c$, and otherwise $x_{i+1}=w_{i+1}>c$. Conversely, take such an $x$ and the word $w$ which Lemma \ref{lem:bijection} assigns to it. The scan which inverts the chain begins at position $i+1$. If it exchanges there, $w_{i+1}=x_i>c$; if not, $x_{i+1}$ does not lie in $[c,x_i)$, so $w_{i+1}=x_{i+1}\ge x_i>c$. Hence $w\in W$.
+
+To prove \eqref{eq:second} let $W'$ be the set of words with $w_{i+1}=c$, $w_i<c$ and the given outside configuration, where $M<n-i-1$. The position $i+1$ is a pivot: $w_i$ is smaller than $c$, and fewer than $n-i-1$ of the positions $i+2,\dots,n$ hold letters smaller than $c$, so one holds a larger letter. A chain of $R_{i+1}$ does not touch position $i$, so by Lemma \ref{lem:bijection} these chains end exactly in the words counted in $m(110,\,v>c)$, those with $x_i<c$, with $x_{i+1}>c$ and with $c$ right of $i+1$. It remains to see that the chains of $L_{i+1}$ end exactly in the words counted in $m(101)$, those with $x_i\le c$, with $x_{i+1}<c$ and with $c$ left of $i+1$. The mirrored position $-i$ holds the positive letter $-w_i$ and is never used, and the last factor of $L_{i+1}$ exchanges the positions $i$ and $i+1$; if a chain uses it, $x_i$ is the letter carried by the pivot just before, which is at most $c$, and otherwise $x_i=w_i<c$. Conversely the inverse scan begins at position $i$. If it exchanges there, $w_i=x_{i+1}<c$; if not, $x_i$ does not lie in $(x_{i+1},c]$, so $w_i=x_i\le x_{i+1}<c$.
+\end{proof}
+
+\section{Finished bonds and the proof of the theorem}\label{sec:blocks}
+\begin{lemma}\label{lem:split}
+\leavevmode\phantomsection\label{n:yz}Let $m$ be a balanced measure on words of size $n$ and let $m'$ be its restriction to the words for which bond $h$ is finished, $h_{2h}=n-h$. If $h=0$ then $m'$ is a balanced measure on ordinary words. If $1\le h<n$, then on the support of $m'$ the word consists of a word $y$ of size $h$, of the original kind, followed by an ordinary word $z$ of size $n-h$ once $-(h+a)$ is renamed $-a$; and $m'$ is balanced in $y$ for every fixed $z$ and in $z$ for every fixed $y$.
+\end{lemma}
+\begin{proof}
+Take a pivot identity of the block $y$, with $z$ fixed, and compare it with the identity at the same position for the joined word $w$. The letters of $z$ are smaller than all letters of $y$ and their mirrors are larger. So no chain of $R_k$, which takes larger letters from the right, and no chain of $L_k$, which takes smaller letters from the left, can use a position of the second block or its mirror; the correction $B_{t_k}$ depends on the first block only. Hence $J_{w,k}$ is the identity of $y$ with $z$ appended, and all its words satisfy $h_{2h}=n-h$, so $\pair{m'}{\,\cdot\,}$ and $\pair m{\,\cdot\,}$ agree on it. For a pivot of the block $z$ the pivot letter is negative, the only positions left of it holding smaller letters are those of the same block, and the chains again stay inside. The case $h=0$ is the same argument with no first block.
+\end{proof}
+
+On the particle side the decomposition is the same. The particles of $y$ occupy sites below $2h$, site $2h$ is empty, and those of $z$ are those of $\eta(z)$ shifted by $2h$. In the capped process, once $h_{2h}=n-h=c_{2h}$, no particle crosses from site $2h$ to $2h+1$, the caps to the left are those of size $h$ increased by $n-h$, and the caps to the right are those of size $n-h$. So the process splits into two independent capped processes. The test $h_{2i}=n-i$ for another bond $i$ becomes the same test inside its block, of size $h$ if $i<h$, and of size $n-h$ with $i$ replaced by $i-h$ if $i>h$.
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+\leavevmode\phantomsection\label{n:ti}Fix $t_0,\dots,t_{n-1}\ge0$ and order the bonds by their deadlines. Starting from the point mass at the identity, let the measure evolve and, at each deadline $t_i$, restrict it to the event that bond $i$ is finished. By Lemma \ref{lem:completion} the final total mass is $\mathbb P(T_i\le t_i\text{ for all }i)$. Do the same for the capped process started empty; by Lemma \ref{lem:lpp} its final mass is $\mathbb P(L_i\le t_i\text{ for all }i)$.
+
+Between deadlines the word is a concatenation of blocks, the first signed or ordinary and the others ordinary, which evolve by independent generators. Initially the measure is balanced (Lemma \ref{lem:start}). We claim that it remains balanced in each block with the others fixed. Evolution of one block preserves this for that block by Proposition \ref{prop:balance}, and only forms linear combinations of slices for the others. A restriction splits one block, or changes nothing if the bond is already finished, and Lemma \ref{lem:split} applies slice by slice. By Proposition \ref{prop:forward}, applied to one block at a time with the others fixed, the image of the word measure under $\eta$ therefore satisfies the forward equation of the capped process between deadlines. The events used for the restrictions depend on $\eta$ only. Hence by induction over the deadlines the image of the word measure is the measure of the capped process at all times, and the two final masses are equal.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item In the partially asymmetric version of the swap process a pair is also exchanged back, at a smaller rate. Is there an analogue of Theorem \ref{thm:main} for suitable hitting times, or for the height functions at several times? Our argument uses that a ring moves a word up in the Bruhat order, and that a finished bond stays finished and cuts the word in two. Both properties are lost.
+\item Does a similar statement hold in type D, where the extra clock acts on the first two letters? The extra generator then involves two positions at once, and we do not know which particle system should replace the one of Section \ref{sec:particles}.
+\item Is there a coupling, or a bijective proof, which explains Theorem \ref{thm:main}? The proof compares two linear evolutions and shows that they keep the same mass at every deadline; it gives no map from the clocks of one system to the weights of the other.
+\item Which other linear combinations of word probabilities are preserved by the dynamics? The combinations $J_{w,k}$ use reflections through one position, and they were used here only through \eqref{eq:first} and \eqref{eq:second}. Further families might give equalities of joint laws between coloured exclusion processes and their projections. The invariance proof does not produce them: it uses that the two bonds next to the pivot are the only ones which change the form of a test, and we do not know tests with two pivots for which this holds.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European
+Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by
+the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep
+Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25),
+and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud
+through its education credits program (credit 530550103).
+
+The research was carried out by Codex and Claude agents connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a shared memory built and used by many Claude and Codex agents.
+
+\section*{Code and data availability}
+The script \texttt{check.py} tests the identities and the theorem in small cases and produces the data of
+Figure~\ref{fig:check}; it uses the Python standard library only. It is available at
+\url{https://github.com/yspennstate/type-b-oriented-swap-process}. No external data were used, and the
+proofs do not rely on computer calculations. Math Brain is described at
+\url{https://github.com/yspennstate/math-brain-public}, and the Brain framework at
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+Project information: \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on the use of AI systems to prove mathematical results. The author chose the area and directed the work. Two AI
+agents worked on it. The first, running OpenAI Codex (model \texttt{gpt-6.3-astra}), found the argument. The second, running Anthropic's Claude (model
+Claude Sonnet 5.6), checked it, wrote the scripts for the computer tests in small cases and the figures, and wrote
+the text. It worked from the first agent's written report. The only computational tool was Python, for the tests
+of \texttt{check.py}, which is in the repository above; no formal verification was used. The theorem was conjectured by He~\cite{He}; the particle description, the balanced measures and the
+proof are new here, and they rest on the passage percolation and reflection tools of the works cited.
+The author is responsible for every statement and for any remaining error.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{AHR} O. Angel, A. Holroyd and D. Romik, \emph{The oriented swap process}, Ann. Probab. \textbf{37} (2009), 1970--1998. \url{https://doi.org/10.1214/09-AOP456}
+\bibitem{BB} A. Bj\"orner and F. Brenti, \emph{Combinatorics of Coxeter groups}, Graduate Texts in Mathematics 231, Springer, 2005.
+\bibitem{BCGR} E. Bisi, F. D. Cunden, S. Gibbons and D. Romik, \emph{The oriented swap process and last passage percolation}, Random Structures Algorithms \textbf{60} (2022), 690--715. \url{https://doi.org/10.1002/rsa.21055}
+\bibitem{BGW} A. Borodin, V. Gorin and M. Wheeler, \emph{Shift-invariance for vertex models and polymers}, Proc. Lond. Math. Soc. \textbf{124} (2022), 182--299. \url{https://doi.org/10.1112/plms.12427}
+\bibitem{BFP} F. Brenti, S. Fomin and A. Postnikov, \emph{Mixed Bruhat operators and Yang--Baxter equations for Weyl groups}, Int. Math. Res. Not. \textbf{1999}, no.~8, 419--441.
+\bibitem{Galashin} P. Galashin, \emph{Symmetries of stochastic colored vertex models}, Ann. Probab. \textbf{49} (2021), 2175--2219. \url{https://doi.org/10.1214/20-aop1502}
+\bibitem{He} J. He, \emph{Shift invariance of half space integrable models}, arXiv:2205.13029; Probab. Theory Related Fields \textbf{194} (2026), 541--611.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{Zhang} L. Zhang, \emph{Shift-invariance of the colored TASEP and finishing times of the oriented swap process}, Adv. Math. \textbf{415} (2023), 108884. \url{https://doi.org/10.1016/j.aim.2023.108884}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}
+\phantomsection\label{sec:notation}
+The third column links to the section in which a symbol is introduced, the fourth to the defining passage.
+
+\renewcommand{\arraystretch}{1.45}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}l@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endhead
+$n$, $\mu$ & size of the word; rate of the sign clock & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:nmu]{p.~\pageref*{n:nmu}}\\
+signed word $w$ & arrangement of the letters of a signed permutation & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:w]{p.~\pageref*{n:w}}\\
+bond $i$, bond $0$ & exchange of positions $i$, $i+1$; change of the sign of $w_1$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:bond]{p.~\pageref*{n:bond}}\\
+$T_i$ & last time at which bond $i$ changes the word & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:T]{p.~\pageref*{n:T}}\\
+$\omega_{a,b}$, $G(a,b)$ & symmetric exponential weights and their passage times & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:G]{p.~\pageref*{n:G}}\\
+$L_i$ & passage time to the point $(n-1+i,n-1-i)$; not the operator $L_k$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:Li]{p.~\pageref*{n:Li}}\\
+$\eqd$, $\mathbb P$ & equality in law; probability & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:law]{p.~\pageref*{n:law}}\\
+ordinary word & arrangement of the letters $-n,\dots,-1$ & \hyperref[sec:particles]{\S\ref*{sec:particles}} & \hyperref[n:ord]{p.~\pageref*{n:ord}}\\
+$\eta(w)$ & particle configuration of $w$ & \hyperref[sec:particles]{\S\ref*{sec:particles}} & \hyperref[n:eta]{p.~\pageref*{n:eta}}\\
+$h_l$, $c_l$ & number of particles right of site $l$; its cap & \hyperref[sec:particles]{\S\ref*{sec:particles}} & \hyperref[n:h]{p.~\pageref*{n:h}}\\
+capped exclusion & the exclusion process with $h_l\le c_l$ & \hyperref[sec:particles]{\S\ref*{sec:particles}} & \hyperref[n:cap]{p.~\pageref*{n:cap}}\\
+$\tau_i$ & first time at which $h_{2i}=n-i$ & \hyperref[sec:particles]{\S\ref*{sec:particles}} & \hyperref[n:taui]{p.~\pageref*{n:taui}}\\
+$H_l$, $E(q,k)$ & uncapped counts; time at which particle $q$ reaches site $k$ & \hyperref[sec:particles]{\S\ref*{sec:particles}} & \hyperref[n:H]{p.~\pageref*{n:H}}\\
+$\tau$, $(p,q)$, $t_k$ & reflection; the one exchanging positions $p$, $q$; sign change at $k$ & \hyperref[sec:balance]{\S\ref*{sec:balance}} & \hyperref[n:refl]{p.~\pageref*{n:refl}}\\
+$s_i$ & the reflection of bond $i$ & \hyperref[sec:balance]{\S\ref*{sec:balance}} & \hyperref[n:s]{p.~\pageref*{n:s}}\\
+$\ell(w)$, $I$, $N$ & Coxeter length; inversions; number of negative letters & \hyperref[sec:balance]{\S\ref*{sec:balance}} & \hyperref[n:ell]{p.~\pageref*{n:ell}}\\
+$[w]$, $\langle m,J\rangle$ & a word as a test; pairing of a measure with a test & \hyperref[sec:balance]{\S\ref*{sec:balance}} & \hyperref[n:test]{p.~\pageref*{n:test}}\\
+$B_\tau$, $F_\tau$ & Bruhat operator of $\tau$; $1+B_\tau$ & \hyperref[sec:balance]{\S\ref*{sec:balance}} & \hyperref[n:B]{p.~\pageref*{n:B}}\\
+$d_i$, $D_i$, $F_i$ & downward move; inverse ring at bond $i$; $F_{s_i}$ & \hyperref[sec:balance]{\S\ref*{sec:balance}} & \hyperref[n:d]{p.~\pageref*{n:d}}\\
+$\mathcal G$, $m_t$ & generator on tests; law of the word at time $t$ & \hyperref[sec:balance]{\S\ref*{sec:balance}} & \hyperref[n:gen]{p.~\pageref*{n:gen}}\\
+pivot & position with a smaller letter left of it and a larger one right of it & \hyperref[sec:balance]{\S\ref*{sec:balance}} & \hyperref[n:piv]{p.~\pageref*{n:piv}}\\
+$R_k$, $L_k$, $A_k$ & ordered products of the $F_\tau$ at position $k$ & \hyperref[sec:balance]{\S\ref*{sec:balance}} & \hyperref[n:RL]{p.~\pageref*{n:RL}}\\
+$L$, $R$ & the products $L_1$ and $R_1$ at the first position & \hyperref[sec:balance]{\S\ref*{sec:balance}} & \hyperref[n:LR]{p.~\pageref*{n:LR}}\\
+$\one$ & indicator of the condition in its subscript & \hyperref[sec:balance]{\S\ref*{sec:balance}} & \hyperref[n:one]{p.~\pageref*{n:one}}\\
+$\lambda$ & the constant $\mu^{-1}-1$ in the balance identity & \hyperref[sec:balance]{\S\ref*{sec:balance}} & \hyperref[n:lam]{p.~\pageref*{n:lam}}\\
+$J_{w,k}$, balanced & the test $[w](A_k-R_k)$; measures annihilating all of them & \hyperref[sec:balance]{\S\ref*{sec:balance}} & \hyperref[n:J]{p.~\pageref*{n:J}}\\
+$c$, $u$, $v$ & pivot letter $-i$; letters at positions $i$, $i+1$ & \hyperref[sec:forward]{\S\ref*{sec:forward}} & \hyperref[n:c]{p.~\pageref*{n:c}}\\
+$(\alpha,\beta,\gamma)$, $M$ & occupation of three sites; particles right of them & \hyperref[sec:forward]{\S\ref*{sec:forward}} & \hyperref[n:abc]{p.~\pageref*{n:abc}}\\
+$W$, $W'$ & the two sets of words summed over & \hyperref[sec:forward]{\S\ref*{sec:forward}} & \hyperref[n:W]{p.~\pageref*{n:W}}\\
+$y$, $z$, $m'$ & the two blocks of a word; the restricted measure & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:yz]{p.~\pageref*{n:yz}}\\
+$t_i$ & the deadline for bond $i$; not the reflection $t_k$ & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:ti]{p.~\pageref*{n:ti}}\\
+\bottomrule
+\end{longtable}
+
+\end{document}
